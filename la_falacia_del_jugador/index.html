@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Simulador Pro - Cara o Cruz</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <div class="background-animate"></div>
+    
+    <div class="main-container">
+        <header>
+            <h1>COIN <span class="highlight">FLIP</span></h1>
+            <div class="controles-superiores">
+                <div class="input-group">
+                    <label for="eleccion">Tu Predicción:</label>
+                    <select id="eleccion">
+                        <option value="Cara">Cara</option>
+                        <option value="Cruz">Cruz</option>
+                    </select>
+                </div>
+                <div class="button-group">
+                    <button class="btn-primary" onclick="tirarUnaVez()">Lanzar</button>
+                    <button class="btn-secondary" onclick="tirarVeinteVeces()">Ráfaga x20</button>
+                </div>
+            </div>
+        </header>
+
+        <section class="gameplay-area">
+            <!-- El mensaje-resultado ahora se usará solo como indicador de estado -->
+            <div id="status-texto" class="mensaje-resultado">¡Haz tu apuesta!</div>
+            <div id="escena-moneda">
+                <div id="moneda">
+                    <div class="cara">
+                        <div class="coin-inner"><span>C</span></div>
+                    </div>
+                    <div class="cruz">
+                        <div class="coin-inner"><span>X</span></div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <aside class="sidebar-historial">
+            <div class="historial-header">
+                <h4>Historial</h4>
+            </div>
+            <div class="historial-container">
+                <ul id="historial-lista"></ul>
+            </div>
+            <div class="contador-container">
+                <p>Aciertos Totales</p>
+                <div id="contador-global" class="score-badge">0</div>
+            </div>
+        </aside>
+
+        <!-- Parte 4: Mensaje Educativo (Invisible por defecto) -->
+        <footer id="mensaje-educativo" class="mensaje-educativo hidden">
+            <div class="educativo-content">
+                <p class="mito"><strong>Mito:</strong> "Si algo ha pasado muchas veces seguidas, ahora es menos probable que vuelva a pasar"</p>
+                <p class="realidad"><strong>Realidad:</strong> "Como te has podido dar cuenta, la probabilidad de que caiga cara o cruz es igual, no importa cuántas veces se lance; las probabilidades siempre serán las mismas."</p>
+            </div>
+        </footer>
+    </div>
+
+    <!-- Parte 2: Ventana Flotante (Modal) -->
+    <div id="modal-resultado" class="modal hidden">
+        <div class="modal-content">
+            <span class="close-btn" onclick="cerrarModal()">&times;</span>
+            <div id="modal-icono" class="modal-icono"></div>
+            <h2 id="modal-titulo"></h2>
+            <p id="modal-cuerpo"></p>
+            <button class="btn-primary" onclick="cerrarModal()">Continuar</button>
+        </div>
+    </div>
+
+    <script src="juego_de_la_moneda.js"></script>
+</body>
+</html>

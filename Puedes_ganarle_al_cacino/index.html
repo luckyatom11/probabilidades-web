@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ruleta de Casino - ¿Podrás Ganar?</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <button class="btn-salir" onclick="salirDelJuego()">Salir del Juego</button>
+
+    <div class="container">
+        <h1>Ruleta del Casino</h1>
+        
+        <div class="banca">
+            <p>Cuenta Actual: <span id="puntos">100</span> puntos</p>
+        </div>
+
+        <div class="ruleta-container">
+            <div id="ruleta-visual" class="ruleta">
+                <!-- Secuencia: Verde, Rojo, Negro (x5) = 15 segmentos -->
+                <div class="segmento verde s0"></div>
+                <div class="segmento roja s1"></div>
+                <div class="segmento negra s2"></div>
+                <div class="segmento verde s3"></div>
+                <div class="segmento roja s4"></div>
+                <div class="segmento negra s5"></div>
+                <div class="segmento verde s6"></div>
+                <div class="segmento roja s7"></div>
+                <div class="segmento negra s8"></div>
+                <div class="segmento verde s9"></div>
+                <div class="segmento roja s10"></div>
+                <div class="segmento negra s11"></div>
+                <div class="segmento verde s12"></div>
+                <div class="segmento roja s13"></div>
+                <div class="segmento negra s14"></div>
+            </div>
+            <div class="indicador">▼</div>
+        </div>
+
+        <div class="controles">
+            <div class="input-group">
+                <label for="color">Elige Color:</label>
+                <select id="color">
+                    <option value="verde">Verde</option>
+                    <option value="roja">Rojo</option>
+                    <option value="negra">Negro</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="apuesta">Apuesta (10 en 10):</label>
+                <input type="number" id="apuesta" min="10" max="100" step="10" value="10">
+            </div>
+
+            <button class="btn-girar" onclick="girarRuleta()">Girar Ruleta</button>
+        </div>
+    </div>
+
+    <div id="floating-messages"></div>
+
+    <div id="mensaje-final" class="modal">
+        <div class="modal-content" id="contenido-mensaje"></div>
+    </div>
+
+    <script src="Ruleta_casino.js"></script>
+</body>
+</html>
